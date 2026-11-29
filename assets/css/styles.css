@@ -82,7 +82,8 @@ header {
   transform: translate(-50%, -50%);
   color: var(--white);
   font-size: 5rem;
-  display: block;
+  border: none;
+  background: transparent;
   cursor: pointer;
   transition: transform 0.2s ease-out;
   z-index: 20;
@@ -90,6 +91,45 @@ header {
 
 .is-loaded #startButton {
   display: none;
+}
+
+.playback-status {
+  position: fixed;
+  z-index: 15;
+  top: 60%;
+  left: 50%;
+  width: min(90%, 28rem);
+  transform: translateX(-50%);
+  color: var(--white);
+  text-align: center;
+}
+
+#playbackStatus:empty {
+  display: none;
+}
+
+.is-loaded .playback-status {
+  top: auto;
+  bottom: 5rem;
+  pointer-events: none;
+}
+
+.is-loading .logo {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: loading-logo 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes loading-logo {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-loading .logo {
+    animation: none;
+  }
 }
 
 /* Player UI */
@@ -144,7 +184,14 @@ header {
   appearance: none;
   background: none;
   border: none;
-  outline: none;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+}
+
+.player-controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .player-controls span:last-child {
@@ -173,11 +220,7 @@ header {
   position: absolute;
   right: 0;
   width: 100%;
-  transition: width 1s linear;
-}
-
-.player-progress .progress-bar.no-animation {
-  transition: none;
+  transition: width 0.2s linear;
 }
 
 .is-loaded .player-ui {

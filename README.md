@@ -28,3 +28,12 @@ npm run preview
 The dev and preview servers serve `/` and `/player.html`. `npm run dev` watches source files and updates the browser as you edit. Run `npm run build` to regenerate `dist/` for static hosting.
 
 YouTube playback uses the public IFrame Player API and requires no API key or local environment configuration.
+
+## Tests
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+The browser tests build the site and exercise a production preview with simulated YouTube and wake lock APIs. GitHub Actions runs the same tests on pull requests and pushes to `main`.
