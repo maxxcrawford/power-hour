@@ -1,7 +1,6 @@
 	"use strict";
 
 	const PLAYLIST_VERSION = "0.1.5";
-	const YOUTUBE_API_KEY = "foo";
 
 	const DEFAULT_SETTINGS = {
 		"centuryClub": false,
@@ -96,7 +95,7 @@
 
 		if (localStorageVersion !== PLAYLIST_VERSION) {
 			// Fetch JSON
-			const json = await fetch("assets/js/playlist.json")
+			const json = await fetch(new URL("./playlist.json", import.meta.url))
 		  .then(response => response.json())
 		  .then(data => {return data});
 
@@ -419,26 +418,6 @@
 				return;
 			}
 			
-			// const youtubeFetchURL = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${videoPlaylist[count].videoId}&key=${YOUTUBE_API_KEY}`;
-
-			// const videoStatus = await fetch(youtubeFetchURL)
-			// .then((response) => response.json())
-			// .then(data => {
-			//   return data;
-			// });
-			//
-			// const canBeEmbedded = videoStatus.items[0].contentDetails.contentRating.ytRating;
-			//
-			// // TODO: Catch videos that cannot be embedded and skip them (without updating video count);
-			// if (canBeEmbedded === "ytAgeRestricted") {
-			// 	console.error(`The video, "${videoPlaylist[count].title}" is age-restricted (https://youtu.be/${videoPlaylist[count].videoId})`);
-			// 	// throw new Error("This video is age-restricted");
-			// }
-
-			
-
-			
-
 			player.state.currentVideoId = videoPlaylist[count].videoId;
 			player.state.currentVideoStartTime = videoPlaylist[count].start;
 		},
@@ -551,3 +530,8 @@
 			}
 		}, 1000);
 	}
+
+	window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+	const youtubeApiScript = document.createElement("script");
+	youtubeApiScript.src = "https://www.youtube.com/iframe_api";
+	document.head.append(youtubeApiScript);
