@@ -28,5 +28,3 @@ npm run preview
 The dev and preview servers serve `/` and `/player.html`. `npm run dev` watches source files and updates the browser as you edit. Run `npm run build` to regenerate `dist/` for static hosting.
 
 YouTube playback uses the public IFrame Player API and requires no API key or local environment configuration.
-
-See the [PR plan](PR-PLAN.md) for the next changes and their merge checks.
