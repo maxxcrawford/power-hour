@@ -27,6 +27,6 @@ npm run preview
 
 The dev and preview servers serve `/` and `/player.html`. `npm run dev` watches source files and updates the browser as you edit. Run `npm run build` to regenerate `dist/` for static hosting.
 
-No API keys or environment variables are required. YouTube playback uses the public IFrame Player API. Copy `.env.example` to `.env` if you need local configuration later. Git ignores `.env` and its mode-specific variants. Keep secrets in local tooling or server-side configuration because Vite exposes `VITE_` variables to browser code. [Vite environment variables](https://vite.dev/guide/env-and-mode)
+YouTube playback uses the public IFrame Player API and requires no API key or local environment configuration.
 
 See the [PR plan](PR-PLAN.md) for the next changes and their merge checks.

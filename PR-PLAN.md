@@ -4,7 +4,7 @@ Create a fresh branch for each PR from the latest `main` after its dependencies 
 
 ## 1. Add npm and a static build
 
-Add npm scripts and Vite with `/` and `/player.html` as separate build entries. Configure Netlify to publish `dist/`. Document local development, production preview, and environment file handling. YouTube embeds currently require no API key. [#22](https://github.com/maxxcrawford/power-hour/issues/22)
+Add npm scripts and Vite with `/` and `/player.html` as separate build entries. Configure Netlify to publish `dist/`. Document local development and production preview. YouTube embeds currently require no API key. [#22](https://github.com/maxxcrawford/power-hour/issues/22)
 
 Before merging, build with `npm run build` and verify both pages and their media and playlist assets in the production preview.
 
