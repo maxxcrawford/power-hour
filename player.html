@@ -11,17 +11,18 @@
 		<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
 		<script src="https://kit.fontawesome.com/1c89033795.js" crossorigin="anonymous"></script>
 	</head>
-	<body id="player">
+	<body id="player" class="is-loading">
 		<header>
 			<img class="logo" src="assets/img/phtv-logo.svg" alt="Power Hour TV">
 		</header>
-		<!-- <div class="first-play">
-			<span id="playPause"><i class="fa fa-play-circle"></i></span>
-		</div> -->
+		<div class="playback-status">
+			<p id="playbackStatus" role="status">Loading playback…</p>
+			<button id="retryPlayback" type="button" hidden>Retry</button>
+		</div>
 		<video id="staticFx" src="assets/media/static.mp4" muted loop class="static"></video>
 		<video id="turnOffFx" src="assets/media/turn-off.mp4" preload="auto" muted class="full hidden turn-off"></video>
 		<video id="shotClip" src="assets/media/clinton.mp4" preload="auto" class="full hidden non-player-video"></video>
-		<span id="startButton"><i class="fa fa-play-circle"></i></span>
+		<button id="startButton" type="button" aria-label="Start playback" hidden>▶</button>
 		<div id="videoFrame"></div>
 		<div class="player-ui">
 			<div class="player-progress">
@@ -31,14 +32,13 @@
 			<div class="player-ui-data">
 				<!-- Play / Pause -->
 				<div class="player-controls">
-					<span id="playButton"><i class="fa fa-pause"></i></span>
-					<!-- <span><i class="fa fa-play-pause"></i></span> -->
-					<span data-tooltip="Skip this video" class="tooltip" id="newVideo"><i class="fa fa-step-forward"></i></span>
-					<span id="muteButton"><i class="fa fa-volume"></i></span>
+					<button id="playButton" type="button" aria-label="Pause"><i class="fa fa-pause"></i></button>
+					<button id="newVideo" type="button" aria-label="Skip this video" data-tooltip="Skip this video" class="tooltip"><i class="fa fa-step-forward"></i></button>
+					<button id="muteButton" type="button" aria-label="Mute" aria-pressed="false"><i class="fa fa-volume"></i></button>
 				</div>
 				<!-- -0:00 -->
 				<div class="player-time-elapsed fredoka">
-					-0:<span id="countdownSeconds"></span>
+					<span id="countdownSeconds"></span>
 				</div>
 				<!-- X / 60 -->
 				<div class="align-right">
@@ -65,7 +65,7 @@
 					</li>
 					<li>
 						<a href="#" data-value="false" class="settings-button" data-setting="pissBreakVideo">
-							<i class="fa fa-toggle-off"></i> Disable Urine Break Video
+							<i class="fa fa-toggle-off"></i> Urine Break Video
 						</a>
 					</li>
 					<li>
